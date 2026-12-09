@@ -77,11 +77,17 @@ concurrency:
 # ikigai-xrust 2.3.0-ikigai.3 was published from, and the --precise step that kept the two in
 # step is gone: there is no registry xrust left in either graph to pin.
 #
+# All three then moved with the native lock onto ikigai-core 0.5.7 (the core 0.5 cascade, ledger
+# #4665): xslt 0.11.0, jsonld 0.6.0, shacl 0.8.1, each the commit its crates.io
+# .cargo_vcs_info.json names (jsonld and shacl also carry the vX.Y.Z tag; xslt 0.11.0 has no tag,
+# its SHA is xslt PR #66's merge on main). Each builds on ikigai-module ^0.8.0, the line the
+# host's lock holds.
+#
 # To bump: replace the SHA, push, and let `smoke` vet the result. That is what it is for.
 env:
-  XSLT_REV: 261fce446eda834fc843df94a19fe089733416b1    # ikigai-xslt 0.10.1 (xslt PR #62; no tag)
-  JSONLD_REV: 45427f3e85cdc4aa361c3789d280755ed071558e  # ikigai-jsonld 0.5.0 (tag v0.5.0)
-  SHACL_REV: 70e8b492198d1652b3e07601094c9b8d85a57ec1   # ikigai-shacl 0.7.0 (tag v0.7.0)
+  XSLT_REV: 02387decaa915b87e8a855c53d67dc61d83407ea    # ikigai-xslt 0.11.0 (xslt PR #66; no tag)
+  JSONLD_REV: f70ecb2fbe7505832b359fec397c828ff6f44996  # ikigai-jsonld 0.6.0 (tag v0.6.0)
+  SHACL_REV: c8ed73d2e73ba44e95ec24e0861c172330b1de8c   # ikigai-shacl 0.8.1 (tag v0.8.1)
 
 jobs:
   build:
